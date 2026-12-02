@@ -100,6 +100,12 @@ From the Odds API code walkthrough (2026-11-12):
 - UTC vs. local game day: slicing a UTC timestamp's date puts evening ET games on the next day.
 - Cached vs. live calls: a cached call sends no request at all, so it has no credit header.
 
+From drill D-001 (2026-12-02):
+- The accumulator pattern: loop once, keep a dict of "best/count so far" per key, compare each item with the dict, not with its neighbor.
+- Dict and tuple syntax: `d[key] = value` (key in brackets, value after `=`), tuple keys, `key in d`, `d[key][1]`, `+=`.
+- Indentation decides what is inside a loop; `return` goes after the loop. A function without `return` gives `None`.
+- Terminal (`PS ...>`) vs. Python REPL (`>>>`).
+
 ## Lesson log
 
 | Date | Lesson | Quiz score | Highest hint rung | Notes |
@@ -109,6 +115,9 @@ From the Odds API code walkthrough (2026-11-12):
 
 | Date | Drill | Type | Time | Passed | Highest hint rung | Repeat on |
 | --- | --- | --- | --- | --- | --- | --- |
+| 2026-12-02 | D-001 line shopping | Python core | ~40 min (target 15) | 9/9 | 4 (fill-in-the-blanks skeleton for `best_prices`) | 2026-12-05 |
+
+D-001 notes: the logic was sound from the start (comparing raw American odds is right here because no price sits between -100 and +100). Misses: thought to compare each quote with the next one instead of with the best so far per key; dict/tuple syntax (rung 2 reference, then rung 4 skeleton); `return` indented inside the `for` loop (found and fixed himself); stored the book name as the value instead of 0 (`TypeError` traceback, read with help); left out `return` (`None`). Also ran a `uv` command inside the Python REPL (`>>>`), and the file was empty on disk until saved. `quote_counts` written with only rung 1–2 hints.
 
 ## Coding checkpoints
 
